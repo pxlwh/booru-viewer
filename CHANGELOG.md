@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## v0.3.12
+
 ### Fixed
 - rule34 upload dates converted from UTC. The epoch is absolute but was being
   formatted in UTC, so a late evening upload showed the following day where the
