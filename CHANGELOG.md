@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## v0.3.11
+
 ### Fixed
 - Upload dates on rule34.xxx. Their API returns the timestamp as `change`, a unix
   epoch, and not `created_at`, so the date was parsed from nothing and the cards
