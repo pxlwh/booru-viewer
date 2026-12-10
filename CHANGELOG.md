@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- rule34 upload dates converted from UTC. The epoch is absolute but was being
+  formatted in UTC, so a late evening upload showed the following day where the
+  site shows the local date. Converted to local time now, matching the gelbooru
+  string format, which already keeps the site's own offset.
+
 ## v0.3.11
 
 ### Fixed

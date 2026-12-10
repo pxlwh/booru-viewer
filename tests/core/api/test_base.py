@@ -75,3 +75,38 @@ def test_shared_client_singleton_under_concurrency(reset_shared_clients):
     # All threads got back the same shared instance
     assert len(results) == n_threads
     assert all(r is results[0] for r in results)
+
+
+def test_parse_date_uses_local_time_for_epoch(monkeypatch):
+    """rule34 sends `change`, a unix epoch with no offset. Converting it as UTC
+    lands evening uploads on the following day; it must be local, the way the
+    site's own page shows it. 1796864889 is 2026-12-10 00:28 UTC, 2026-12-09
+    local in the timezone set below."""
+    import os
+    import time
+
+    from booru_viewer.core.api.base import _parse_date
+
+    monkeypatch.setenv("TZ", "America/Chicago")
+    time.tzset()
+    try:
+        assert _parse_date(1796864889) == "2026-12-09"
+    finally:
+        monkeypatch.undo()
+        time.tzset()
+
+
+def test_parse_date_keeps_site_offset_of_a_string_date():
+    """The gelbooru string form carries the site's own offset already, so it
+    must come through as written, not shifted."""
+    from booru_viewer.core.api.base import _parse_date
+
+    assert _parse_date("Thu Dec 10 00:28:09 -0500 2026") == "2026-12-10"
+
+
+def test_parse_date_empty_and_iso():
+    from booru_viewer.core.api.base import _parse_date
+
+    assert _parse_date(None) == ""
+    assert _parse_date(0) == ""
+    assert _parse_date("2026-12-09T19:13:21.802-05:00") == "2026-12-09"

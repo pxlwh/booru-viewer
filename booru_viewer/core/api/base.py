@@ -57,8 +57,11 @@ def _parse_date(raw) -> str:
     if isinstance(raw, dict):
         raw = raw.get("s", 0)
     if isinstance(raw, (int, float)):
-        from datetime import datetime, timezone
-        return datetime.fromtimestamp(raw, tz=timezone.utc).strftime("%Y-%m-%d")
+        # A unix epoch (rule34 `change`). Convert to local time, not UTC, so the
+        # date matches what the site itself shows; the gelbooru string format
+        # below keeps the site's own offset the same way.
+        from datetime import datetime
+        return datetime.fromtimestamp(raw).strftime("%Y-%m-%d")
     s = str(raw)
     # ISO 8601
     if len(s) >= 10 and s[4] == '-' and s[7] == '-':
