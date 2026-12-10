@@ -29,8 +29,8 @@ jobs:
         # this MIT-licensed app should not be shipping. Pinned + checksummed;
         # bump both together when refreshing.
         run: |
-          $url = 'https://github.com/zhongfly/mpv-winbuild/releases/download/2026-11-28-1eab28e7b5/mpv-dev-lgpl-x86_64-20261128-git-1eab28e7b5.7z'
-          $want = 'dea8e927e319983f6fb1d509e58816db64857addc3d4cfe8014e11d06ff3960b'
+          $url = 'https://github.com/zhongfly/mpv-winbuild/releases/download/2026-12-09-afd386480c/mpv-dev-lgpl-x86_64-20261209-git-afd386480c.7z'
+          $want = '736d547353292404a72528514cc263218c4b55b3183ac924493095ff23065d53'
           Invoke-WebRequest -Uri $url -OutFile mpv-dev.7z
           $got = (Get-FileHash mpv-dev.7z -Algorithm SHA256).Hash.ToLower()
           if ($got -ne $want) { throw "libmpv checksum mismatch: got $got, want $want" }

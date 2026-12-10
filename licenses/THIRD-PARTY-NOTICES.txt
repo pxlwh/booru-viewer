@@ -9,11 +9,11 @@ The Windows installer additionally ships one third-party binary:
     Project   mpv (libmpv), https://mpv.io
     License   GNU Lesser General Public License, version 2.1 or later
     Text      LGPL-2.1.txt, in this directory
-    Build     mpv-dev-lgpl-x86_64-20261128-git-1eab28e7b5
+    Build     mpv-dev-lgpl-x86_64-20261209-git-afd386480c
     Source    https://github.com/zhongfly/mpv-winbuild
-              release 2026-11-28-1eab28e7b5
+              release 2026-12-09-afd386480c
     SHA-256 of that release archive
-              dea8e927e319983f6fb1d509e58816db64857addc3d4cfe8014e11d06ff3960b
+              736d547353292404a72528514cc263218c4b55b3183ac924493095ff23065d53
 
 This is an LGPL build of mpv, produced without any GPL-only components.
 It statically includes FFmpeg (https://ffmpeg.org), likewise under the
