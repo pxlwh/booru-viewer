@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+- Upload dates on rule34.xxx. Their API returns the timestamp as `change`, a unix
+  epoch, and not `created_at`, so the date was parsed from nothing and the cards
+  came out blank. Both fields are read now (`change` is the older gelbooru-family
+  name; safebooru.org uses it too).
+
 ## v0.3.10
 
 ### Changed

@@ -133,7 +133,7 @@ class GelbooruClient(BooruClient):
                     source=item.get("source"),
                     width=item.get("width", 0),
                     height=item.get("height", 0),
-                    created_at=_parse_date(item.get("created_at")),
+                    created_at=_parse_date(item.get("created_at") or item.get("change")),
                     tag_categories=self._tag_categories(item),
                 )
             )
@@ -228,7 +228,7 @@ class GelbooruClient(BooruClient):
             source=item.get("source"),
             width=item.get("width", 0),
             height=item.get("height", 0),
-            created_at=_parse_date(item.get("created_at")),
+            created_at=_parse_date(item.get("created_at") or item.get("change")),
             tag_categories=self._tag_categories(item),
         )
         post.site_id = self.site_id
